@@ -1,0 +1,45 @@
+{% extends "parent.html" %}
+
+{% block title %}Add New Trainee{% endblock %}
+
+{% block content %}
+<h2>➕ Add New Trainee</h2>
+
+{# Non-field errors (e.g. from form.clean()) show here #}
+{% if form.non_field_errors %}
+    <div class="alert alert-danger">
+        <strong>Errors:</strong>
+        <ul>
+            {% for err in form.non_field_errors %}
+                <li>{{ err }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+
+<form method="post" action="">
+    {% csrf_token %}
+
+    {# Loop through fields: show label, input, and field errors #}
+    {% for field in form %}
+        <div style="margin-bottom: 1.5rem;">
+            {{ field.label_tag }}
+            {{ field }}
+            
+            {# Show field-specific errors in red #}
+            {% if field.errors %}
+                <div class="alert alert-danger" style="margin-top: 0.5rem; padding: 0.5rem 1rem;">
+                    {% for err in field.errors %}
+                        <div>{{ err }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    <div style="margin-top: 2rem;">
+        <button type="submit" class="btn btn-primary">✅ Save Trainee</button>
+        <a class="btn btn-secondary" href="{% url 'trainee_list' %}">❌ Cancel</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Trainee Manager{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    {# Beautiful, responsive header with navigation #}
+    <header>
+        <h1>🎓 ITIAN Trainee Management</h1>
+        <p>
+            <a href="{% url 'trainee_list' %}">📋 All Trainees</a>
+            <a href="{% url 'trainee_add' %}">➕ Add Trainee</a>
+        </p>
+    </header>
+
+    {# Main content area #}
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {# Simple footer #}
+    <footer style="text-align: center; padding: 2rem; color: #666; font-size: 0.9rem; margin-top: 3rem;">
+        <p>&copy; 2026 ITIAN Trainee Management System. Built with Django.</p>
+    </footer>
+</body>
+</html>

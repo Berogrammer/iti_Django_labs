@@ -1,0 +1,46 @@
+{% extends "parent.html" %}
+
+{% block title %}Trainee List{% endblock %}
+
+{% block content %}
+<h2>📋 All Trainees</h2>
+
+{% if trainees %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Course</th>
+                <th style="text-align: center;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for trainee in trainees %}
+                <tr>
+                    <td>
+                        <a href="{% url 'trainee_detail' trainee.pk %}">
+                            <strong>{{ trainee.name }}</strong>
+                        </a>
+                    </td>
+                    <td>{{ trainee.email }}</td>
+                    <td>{{ trainee.age }}</td>
+                    <td>{{ trainee.course.name }}</td>
+                    <td style="text-align: center;">
+                        <a class="btn btn-primary" href="{% url 'trainee_detail' trainee.pk %}" style="padding: 0.5rem 1rem; display: inline-block;">View</a>
+                        <a class="btn btn-secondary" href="{% url 'trainee_update' trainee.pk %}" style="padding: 0.5rem 1rem; display: inline-block; background-color: #6c757d; color: white; margin: 0 0.2rem;">Edit</a>
+                        <a class="btn btn-danger" href="{% url 'trainee_delete' trainee.pk %}" style="padding: 0.5rem 1rem; display: inline-block; background-color: #dc3545; color: white;">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="empty-state">
+        <h3>📭 No Trainees Yet</h3>
+        <p>Start by adding your first trainee to the system.</p>
+        <a class="btn btn-primary" href="{% url 'trainee_add' %}">➕ Add First Trainee</a>
+    </div>
+{% endif %}
+{% endblock %}

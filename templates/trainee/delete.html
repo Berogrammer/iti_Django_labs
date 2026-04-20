@@ -1,0 +1,31 @@
+{% extends "parent.html" %}
+
+{% block title %}Delete {{ trainee.name }}{% endblock %}
+
+{% block content %}
+<h2>🗑️ Delete Trainee</h2>
+
+<div class="alert alert-warning">
+    <strong>⚠️ Warning:</strong> This action cannot be undone!
+</div>
+
+<div class="card">
+    <p style="font-size: 1.1rem; margin-bottom: 1rem;">
+        Are you sure you want to delete <strong>{{ trainee.name }}</strong>?
+    </p>
+    <p style="color: #666; font-size: 0.95rem;">
+        Email: <strong>{{ trainee.email }}</strong><br>
+        Course: <strong>{{ trainee.course.name }}</strong>
+    </p>
+</div>
+
+{# POST triggers the actual delete in the view #}
+<form method="post" action="" style="max-width: none; padding: 0; background: none;">
+    {% csrf_token %}
+    
+    <div style="margin-top: 2rem;">
+        <button type="submit" class="btn btn-danger">✓ Yes, Delete Permanently</button>
+        <a class="btn btn-secondary" href="{% url 'trainee_detail' trainee.pk %}">✗ No, Go Back</a>
+    </div>
+</form>
+{% endblock %}
