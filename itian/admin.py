@@ -1,15 +1,10 @@
 """
-Register models so staff can manage them at /admin/.
+Register Trainee model so staff can manage it at /admin/.
 """
 
 from django.contrib import admin
 
-from .models import Course, Trainee
-
-
-@admin.register(Course)
-class CourseAdmin(admin.ModelAdmin):
-    list_display = ("name",)
+from .models import Trainee
 
 
 @admin.register(Trainee)
