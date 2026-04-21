@@ -5,15 +5,18 @@ Each view is small: load data (or 404), branch on GET vs POST, render or redirec
 """
 
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse_lazy
+from django.views.generic import ListView, CreateView
 
 from .forms import TraineeForm
 from .models import Trainee
 
 
-def trainee_list(request):
-    """GET: show all trainees, newest first (change ordering as you like)."""
-    trainees = Trainee.objects.select_related("course").order_by("-id")
-    return render(request, "trainee/list.html", {"trainees": trainees})
+class TraineeListView(ListView):
+    model = Trainee
+    template_name = "trainee/list.html"
+    context_object_name = "trainees"
+    queryset = Trainee.objects.select_related("course").order_by("-id")
 
 
 def trainee_detail(request, pk):
@@ -22,19 +25,11 @@ def trainee_detail(request, pk):
     return render(request, "trainee/trainee_detail.html", {"trainee": trainee})
 
 
-def trainee_add(request):
-    """
-    GET: empty form.
-    POST: validate; on success save and go to list; on failure re-render with errors.
-    """
-    if request.method == "POST":
-        form = TraineeForm(request.POST)
-        if form.is_valid():
-            form.save()
-            return redirect("trainee_list")
-    else:
-        form = TraineeForm()
-    return render(request, "trainee/add.html", {"form": form})
+class TraineeCreateView(CreateView):
+    model = Trainee
+    form_class = TraineeForm
+    template_name = "trainee/add.html"
+    success_url = reverse_lazy("trainee_list")
 
 
 def trainee_update(request, pk):
