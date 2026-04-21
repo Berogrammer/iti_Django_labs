@@ -5,6 +5,7 @@ Each view is small: load data (or 404), branch on GET vs POST, render or redirec
 """
 
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView
 
 from .forms import TraineeForm
@@ -28,7 +29,7 @@ class TraineeCreateView(CreateView):
     model = Trainee
     form_class = TraineeForm
     template_name = "trainee/add.html"
-    success_url = "trainee_list"
+    success_url = reverse_lazy("trainee_list")
 
 
 def trainee_update(request, pk):
