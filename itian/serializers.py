@@ -5,7 +5,7 @@ from .models import Trainee
 class TraineeSerializer(serializers.ModelSerializer):
     class Meta:
         model = Trainee
-        fields = ['id', 'name', 'email', 'age', 'course']
+        fields = ['id', 'name', 'email', 'age']
 
     def validate_email(self, value):
         if not value:

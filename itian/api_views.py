@@ -15,7 +15,7 @@ from .serializers import TraineeSerializer
 class TraineeViewSet(viewsets.ModelViewSet):
     """Full CRUD API for trainees."""
 
-    queryset = Trainee.objects.select_related("course").order_by("-id")
+    queryset = Trainee.objects.order_by("-id")
     serializer_class = TraineeSerializer
     authentication_classes = [TokenAuthentication]
     permission_classes = [permissions.IsAuthenticatedOrReadOnly]
