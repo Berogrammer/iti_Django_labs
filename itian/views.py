@@ -16,12 +16,14 @@ class TraineeListView(ListView):
     model = Trainee
     template_name = "trainee/list.html"
     context_object_name = "trainees"
-    queryset = Trainee.objects.select_related("course").order_by("-id")
+    queryset = Trainee.objects.order_by("-id")
 
 
 def trainee_detail(request, pk):
-    """GET: one trainee by primary key."""
-    trainee = get_object_or_404(Trainee.objects.select_related("course"), pk=pk)
+    """
+    GET: one trainee by primary key.
+    """
+    trainee = get_object_or_404(Trainee, pk=pk)
     return render(request, "trainee/trainee_detail.html", {"trainee": trainee})
 
 
@@ -33,7 +35,9 @@ class TraineeCreateView(CreateView):
 
 
 def trainee_update(request, pk):
-    """GET: form filled with current trainee. POST: validate and save, then list."""
+    """
+    GET: form filled with current trainee. POST: validate and save, then list.
+    """
     trainee = get_object_or_404(Trainee, pk=pk)
     if request.method == "POST":
         form = TraineeForm(request.POST, instance=trainee)
@@ -55,3 +59,4 @@ def trainee_delete(request, pk):
         trainee.delete()
         return redirect("trainee_list")
     return render(request, "trainee/delete.html", {"trainee": trainee})
+

@@ -9,6 +9,6 @@ from .models import Trainee
 
 @admin.register(Trainee)
 class TraineeAdmin(admin.ModelAdmin):
-    list_display = ("name", "email", "age", "course")
-    list_filter = ("course",)
+    list_display = ("name", "email", "age")
+    list_filter = ()
     search_fields = ("name", "email")
